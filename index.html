@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/all.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <style>
+    .btn-primary {
+      background-color: #e34848;
+      border: none;
+      font-weight: bold;
+    }
+
+    .btn-primary:hover {
+      background-color: #c30808;
+    }
+
+    .bg-danger,.btn-danger {
+      background-color: #e34848 !important;
+      color: #ffffff;
+    }
+
+    .bg-dark {
+      background-color: #ffcf5e !important;
+      color: #ffffff;
+    }
+
+    
+.nav-item {
+    position: relative;
+    margin-left: 20px;
+}
+
+.nav-link {
+    padding: 10px 15px; 
+    color: #ffffff;
+    text-decoration: none; 
+    border: 2px solid transparent; 
+    transition: border-color 0.3s;
+    border-radius: 10px; 
+}
+
+.nav-link:hover {
+    border-color: #4f2d1caf;
+}
+
+.nav-link.active {
+    border-color: #ff6347; 
+    background-color: rgba(255, 54, 54, 0.6); 
+}
+.dropdown-toggle{
+  border-color: #4f2d1caf;
+  padding: 10px 15px; 
+    color: #ffffff;
+    text-decoration: none; 
+    border: 2px solid  #4f2d1caf ; 
+    border-radius: 10px; 
+
+}
+
+
+.dropdown-item:hover {
+    background-color: rgba(255, 0, 0, 0.488); 
+    color: white; 
+  }
+  .nav-link.dropdown-toggle:hover::first-letter {
+    color: black;
+    font-weight: bold;
+  }
+
+  .carousel-img {
+  height: 60vh; /* القيمة الافتراضية */
+  object-fit: cover; /* يضمن تناسب الصورة */
+}
+
+@media (min-width: 1200px) {
+  .carousel-img {
+    height: 95vh; /* للشاشات الكبيرة */
+  }
+}
+
+.carousel-caption {
+    background: rgba(255, 6, 6, 0.5); 
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.icon-overlay {
+    width: 55px; 
+    position: fixed;
+    top: 50%; 
+    right: 0; /* بدلاً من left */
+    transform: translateY(-50%); 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    border-radius: 10px; 
+    padding: 10px; 
+    z-index: 1000; 
+}
+
+.icon-overlay i {
+    margin: 20px 20px; 
+    color: rgb(9, 8, 8); 
+    font-size: 40px;
+    transition: transform 0.2s;
+    border-radius: 5px;
+}
+
+.icon-overlay i:hover {
+    transform: scale(1.2);
+    color: rgb(93, 93, 93);
+}
+
+.accordion-button {
+    background-color: #ffcf5e; /* لون الخلفية متناسق مع الموقع */
+    color: #ffffff; /* لون النص */
+    border: none;
+    font-weight: bold;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1); /* ظل خفيف */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #e34848; /* لون عند الفتح */
+    color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* ظل أكثر وضوحاً عند الفتح */
+}
+
+
+
+.accordion-body {
+    background-color: #fff9e6; /* لون خلفية الجسم الداخلي */
+    color: #333; /* لون النص */
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1); /* ظل داخلي خفيف */
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.accordion-header {
+    margin-bottom: 5px; /* مسافة صغيرة بين العناصر */
+}
+
+.accordion-item {
+    border: none; /* إزالة الحدود الافتراضية */
+    border-radius: 10px; /* زوايا مستديرة */
+    margin-bottom: 10px; /* مسافة بين العناصر */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* ظل خفيف */
+}
+
+
+.popular-dishes {
+    background-color:  #e34848; /* تدرج لوني للخلفية */
+    color: #ffffff; /* لون النص */
+    text-align: center;
+    border-radius: 15px; /* زوايا مستديرة أكثر */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* ظل خفيف */
+    padding: 50px 20px; /* مسافات داخلية أكبر */
+    border: none; /* إزالة الحدود الثابتة */
+}
+
+.popular-dishes h1 {
+    color: #ffd08e; /* لون النص لتناسق مع الموقع */
+    font-size: 2.5em; /* تكبير حجم الخط */
+    font-weight: bold; /* جعل النص عريض */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* إضافة ظل للنص */
+    margin-bottom: 10px; /* مسافة أسفل العنوان */
+}
+.display-4{
+  color: #ffd08e; /* لون النص لتناسق مع الموقع */
+    font-size: 2.5em; /* تكبير حجم الخط */
+    font-weight: bold; /* جعل النص عريض */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* إضافة ظل للنص */
+    margin-bottom: 10px; /
+
+}
+
+.popular-dishes p {
+    font-size: 1.25rem; /* حجم خط مناسب */
+    margin-top: 10px;
+    color: #ffefc7; /* لون فاتح للنصوص الثانوية */
+}
+
+
+/* تنسيق الكارت */
+.card2 {
+  width: 100%;
+  max-width: 350px; /* تأكيد عرض الكارت على الشاشات الكبيرة */
+  position: relative;
+  margin: 15px; /* زيادة المسافة بين الكروت */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  border-radius: 10px;
+}
+
+.card-text {
+  color: #ad0000;
+}
+
+.card2:hover {
+  transform: scale(0.95);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card2:hover .card-title,
+.card2:hover .card-text {
+  transform: translateY(20px);
+  color: #000000;
+}
+
+.card-title, .card-text {
+  transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.card2:hover .card-content-overlay img,
+.card2:hover .card-content-overlay p {
+  transform: translateY(-15px);
+}
+
+.card-content-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 10px;
+  border-radius: 10px;
+}
+.card-content-overlay img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
+  background-size: cover;
+}
+.card-img-top {
+  width: 100%; /* تأكيد أن الصورة ستغطي العرض الكامل */
+  height: 100%; /* تأكيد أن الصورة ستغطي الارتفاع الكامل */
+  object-fit: cover; /* تأكد من أن الصورة ستغطي الديف دون تشويه */
+  border-radius: 10px 10px 0 0; /* تناسق الحواف */
+}
+.black-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(98, 78, 22, 0.5);
+  pointer-events: none;
+}
+
+.card-img-overlay {
+  position: absolute;
+  bottom: 30px;
+  left: 10px;
+  z-index: 2;
+  color: #fff;
+}
+
+.card-img-overlay h4 {
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+.card-img-overlay p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* تحسين التباعد بين الكروت */
+.row {
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.col-12, .col-md-4 {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+@media (max-width: 768px) {
+  .col-12 {
+    margin-bottom: 20px;
+  }
+  .card2 {
+    margin: 10px auto; /* وضع المسافة تلقائيًا في الصف الواحد */
+  }
+}
+
+.image-container3 {
+  overflow: hidden; 
+  
+  padding: 0; /* إزالة أي حشوة إضافية */
+  margin: 0; 
+}
+
+.rounded-start {
+  transition: transform 0.3s ease-in-out;
+}
+
+.image-container3:hover .rounded-start {
+  transform: scale(1.07); /* Scales the image when the container is hovered */
+}
+
+
+
+.notification {
+  position: fixed; /* Makes the notification fixed to the top of the page */
+  top: 20px; /* Sets the top margin to 20px */
+  left: 50%; /* Centers the notification horizontally */
+  transform: translateX(-50%); /* Centers it precisely */
+  background-color: rgba(0, 0, 0, 0.8); /* Background color with transparency */
+  color: white; /* White text */
+  padding: 10px 20px; /* Padding around the text */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 16px; /* Font size */
+  display: none; /* Initially hidden */
+  z-index: 9999; /* Ensures it appears above other elements */
+}
+
+
+
+.image-container {
+  background-image: url('image/—Pngtree—burger\ restaurant\ food\ background_2445030.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  height: 300px;
+  width: 100%;
+}
+
+
+.image-container2 {
+  background-image: url('image/Burger\ Tomato\ Bread\ Restaurant\ Background\,\ Hamburger\,\ Tomato\,\ Bread\ Background\ Image\ And\ Wallpaper\ for\ Free\ Download.jfif');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  height: 300px;
+  width: 100%;
+}
+
+
+
+.card3 {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  border-radius: 10px;
+}
+
+.card3::before, .card3::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(99, 58, 8, 0.5); /* Semi-transparent black for the left screen */
+  visibility: hidden;
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.card3::before {
+  z-index: 1;
+  transform: translateX(-100%); /* Start from the left, off-screen */
+}
+
+.card3::after {
+  z-index: 2;
+  background: rgba(99, 58, 8, 0.5); /* Semi-transparent white for the right screen */
+  transform: translateX(100%); /* Start from the right, off-screen */
+}
+
+.card3:hover::before {
+  transform: translateX(0); /* Move to cover the card from the left */
+  visibility: visible;
+  opacity: 0.5; /* Adjust opacity for transparency */
+}
+
+.card3:hover::after {
+  transform: translateX(0); /* Move to cover the card from the right */
+  visibility: visible;
+  opacity: 0.5; /* Adjust opacity for transparency */
+}
+
+
+.custom-shadow {
+  box-shadow: 0 4px 20px rgba(255, 0, 0, 0.5); /* ظل باللون الأحمر */
+
+}
+
+.custom-shadow:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(255, 0, 0, 0.7); /* ظل أقوى عند التمرير */
+}
+
+.thank-you-message {
+  background-color: #ffcf5e; /* لون الخلفية */
+  color: #ffffff; /* لون النص */
+  padding: 30px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1.5px solid #e32929; /* اللون الأحمر لحدود العنصر */
+}
+
+.thank-you-message h1 {
+  color: #e32929; /* اللون الأحمر للنص */
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 0; /* إزالة الهوامش */
+}
+
+
+  .food-news-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #e32929; /* لون مميز */
+    letter-spacing: 2px;
+
+  }
+
+
+  /* إضافة تأثير عند التمرير فوق النص */
+  .food-news-title:hover {
+    color: #333333;
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+
+
+  
+
+.custom-img {
+  width: 100%; /* تأكد من تغطية الصورة للحاوية بالكامل */
+  height: 75vh;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 21% 100%);
+}
+
+.card-body {
+  padding: 10px; /* تخصيص حشوة النص فقط */
+  margin: 0; /* إزالة الهوامش */
+}
+
+.row.g-0 {
+  margin: 0; /* إزالة أي هوامش بين الأعمدة */
+}
+
+
+
+
+.card {
+  overflow: hidden; /* منع تجاوز المحتوى خارج حدود الكارد */
+  padding: 0; /* إزالة الحشوة */
+  margin: 0; /* إزالة الهامش */
+}
+
+.image-container3 {
+  overflow: hidden; /* منع تجاوز الصورة خارج الحدود */
+}
+
+.rounded-start {
+  transition: transform 0.3s ease-in-out; /* إضافة الانتقال لتكبير الصورة */
+}
+
+.card:hover .rounded-start {
+  transform: scale(1.07); /* تكبير الصورة عند تحريك الماوس على الكارد */
+}
+
+.social-card {
+  width: 220px;
+  height: 220px;
+  padding: 20px;
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* تأثيرات التحريك */
+  overflow: hidden;
+}
+
+.social-card:hover {
+  transform: translateY(-10px); /* تحريك الكارد للأعلى */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* تأثير الظل */
+}
+
+.social-card img {
+  transition: transform 0.3s ease;
+}
+progress:hover{
+  transform: scale(1.1);
+
+
+}
+
+.social-card:hover img {
+  transform: scale(1.1); /* تكبير الأيقونات عند التمرير */
+}
+.social-card:hover progress {
+  transform: scaleX(1.25); /* Scale the progress bar horizontally */
+}
+
+
+.social-card a {
+  color: white;
+  text-decoration: none;
+}
+
+.social-card p {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.social-card .shadow-icon {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.custom-footer {
+  background-color: #e34848;
+  color: #fff;
+}
+.text-white {
+  color: #fff !important;
+}
+.text-center {
+  text-align: center !important;
+}
+
+.icon-container {
+  width: 80px;
+  height: 80px;
+  padding: 10px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  margin-bottom: 20px; /* Create space between the image and the title */
+}
+
+.icon-container img {
+  width: 100%;
+  height: auto;
+}
+
+.section-divider {
+  border: 0.5px solid #ffffff;
+  width: 60%;
+  margin: 0 auto 15px;
+  opacity: 0.6;
+}
+
+
+.footer-copyright {
+  color: #e06df0;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.bg-custom {
+    background-color: #ffcf5e !important;
+  }
+  .custom-footer {
+  background-color: #e34848; /* نفس لون الفوتر */
+  color: #fff;
+  padding-bottom: 0; /* إزالة المسافة السفلية غير الضرورية */
+}
+
+.footer-bottom {
+  background-color: #e34848; /* نفس لون الفوتر */
+ /* تحديد ارتفاع الجزء السفلي */
+  margin-top: 20px; /* مسافة بين الفوتر والمحتوى */
+}
+
+.footer-bottom hr {
+  border: 1px solid #fff; /* خط فاصل بلون أبيض */
+  width: 100%;
+  margin: 0;
+}
+
+.footer-copyright {
+  color: #e06df0;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+
+
+
+  </style>
+</head>
+<body style="background-color: bisque;">
+
+  <nav class="navbar navbar-expand-sm bg-danger navbar-dark  fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="image/7654431-fotor-bg-remover-20241024214157.png" alt="Brand" style="width: 90px; height: 36px;">
+      </a>
+
+      <div>
+        <img src="image/queence Wanddekoobjekt FOOD-fotor-bg-remover-2024110301848.png" alt="Food Icon" style="width: 100px; height: 50px; border-right: 2px solid #54504e80;">
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse "style="opacity" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Contact</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbardrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Menu</a>
+            <ul class="dropdown-menu" style="background: rgba(255, 54, 54, 0.6);" aria-labelledby="navbardrop">
+              <li><a class="dropdown-item text-white" href="#">Appetizers</a></li>
+              <li><a class="dropdown-item text-white" href="#">Main Courses</a></li>
+              <li><a class="dropdown-item text-white" href="#">Desserts</a></li>
+              <li><a class="dropdown-item text-white" href="#">Beverages</a></li>
+              <li><a class="dropdown-item text-white" href="#">Special Offers</a></li>
+              <li><a class="dropdown-item text-white" href="#">More...</a></li>
+            </ul>
+            
+         
+
+            
+          </li>
+        </ul>
+        <form class="d-flex flex-column flex-lg-row align-items-lg-center ms-auto ">
+          <input class="form-control mb-2 mb-lg-0 me-lg-2" type="text" placeholder="Search">
+          <div class="d-flex justify-content-start">
+            <button class="btn btn-dark me-2" type="submit">Search</button>
+            <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+          </div>
+        </form>
+        
+        
+      </div>
+    </div>
+  </nav>
+
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-danger">
+          <h5 class="modal-title text-white" id="loginModalLabel">Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" class="form-control border-dark" id="email">
+              <small class="text-muted">We'll never share your email with anyone else</small>
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" class="form-control border-dark" id="password">
+            </div><br>
+
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+              <label class="form-check-label" for="flexSwitchCheckDefault">Remember me</label>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer d-flex justify-content-between">
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+  
+  <div id="carouselExampleCaptions" class="carousel slide">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner text-center">
+      <div class="carousel-item active">
+        <img class="w-100 carousel-img" src="image/flat-lay-food-frame-with-copy-space.jpg" alt="...">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center ">
+          <h5>Dine-In Experience</h5>
+          <p>Enjoy your meals in a comfortable and pleasant atmosphere with exceptional customer service.</p>
+          <button class="btn btn-dark" type="submit">Order Now</button>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img class="w-100 carousel-img" src="image/top-view-assortment-with-delicious-food-copy-space.jpg" alt="...">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center ">
+          <h5>Takeaway Service</h5>
+          <p>Grab your meals to go and enjoy them anywhere you like. Our fast and healthy options are designed to save you time.</p>
+        <button class="btn btn-dark" type="submit">Order Now</button>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img class="w-100 carousel-img" src="image/top-view-frame-with-food-copy-space.jpg" alt="...">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center ">
+          <h5>Catering Services</h5>
+        <p>Offering catering services for events and occasions, we provide customized menus to suit your event's needs.</p>
+        <button class="btn btn-dark" type="submit">Order Now</button>
+        </div>
+      </div>
+    </div>
+  
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+  <!-- /////////////////////////////////////////////////////////////////////////// -->
+  <div class="icon-overlay p-3 d-flex flex-column position-fixed end-0 top-50 translate-middle-y">
+    <a href="#" class="icon-link">
+        <i class="fa-brands fa-square-facebook"></i>
+    </a>
+    <a href="#" class="icon-link">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="#" class="icon-link">
+        <i class="fa-brands fa-square-twitter"></i>
+    </a>
+    <a href="#" class="icon-link">
+        <i class="fa-brands fa-square-whatsapp"></i>
+    </a>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////////////////// -->
+
+
+<div class=" text-left mt-4 p-5 text-white bg-danger rounded shadow">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="display-4">FoodieDelights</h1>
+    </div>
+    <div class="col-12">
+      <p class="lead">FoodieDelights is dedicated to exploring delicious recipes, culinary tips, and food culture from around the world. Your ultimate destination for delicious recipes, food photography, and expert advice to make every meal a memorable experience.</p>
+      <button type="button" class="btn btn-light btn-lg mt-3">Learn More</button>
+    </div>
+  </div>
+</div>
+
+
+<hr style="background-color: rgb(176, 176, 175);">
+
+<div class=" text-center">
+  <div class="row">
+    <div class="col container-fluid popular-dishes">
+      <h1 class="display-4">Order Your Favorite Dishes Now</h1>
+
+    </div>
+    
+  </div>
+</div>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+<br style="background-color: rgb(176, 176, 175);">
+<div class="accordion" id="accordionExample">
+  <div class="row accordion-item">
+    <h2 class=" col accordion-header">
+      <button class="col accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        Our Specialties
+      </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        Discover our unique dishes that reflect the rich flavors of our cuisine. From traditional recipes to modern twists, there's something for everyone!
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        Chef's Recommendations
+      </button>
+    </h2>
+    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        Our chef has handpicked these dishes for you. Experience a culinary journey with our best offerings, crafted with fresh ingredients and passion.
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        Daily Specials
+      </button>
+    </h2>
+    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        Join us for our daily specials! Each day brings a new dish crafted to perfection, offering a delightful experience at a great value.
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ -->
+
+<hr style="background-color: rgb(176, 176, 175);">
+<div class="container-fluid p-4">
+  <div class="row bg-dark rounded mb-4">
+      <div class="col text-white bg-danger rounded text-center mb-4">
+          <h1 class="text-shadow">Order Now</h1>
+      </div>
+      <div class="p-4 text-white d-flex align-items-center mb-3">
+          <h3 class="p-2 mb-0 text-shadow">Grilled Steak</h3>
+          <span class="text-muted ms-2">Press Here</span>
+      </div>
+      
+      <div class="form-group p-2">
+        <button type="button" class="btn54 btn-danger mb-2" onmouseover="showMessage(this)" onmouseout="hideMessage(this)">Place Order</button>
+        <div class="order-message" style="display:none; position: absolute; color: rgb(255, 255, 255); background-color:#e34848; margin: -20px 0 -10px 100px;border-radius: 5px;padding: 4px;">Order</div>
+        <div class="processing-message" style="display:none; position: absolute; color: rgb(255, 255, 255); background-color:#e34848; margin: -20px 0 -10px 100px;border-radius: 5px;padding: 4px;">It ordered</div>
+        <textarea class="form-control" rows="5" id="comment" placeholder="Your comments..."></textarea>
+    </div>
+  </div>
+
+  <hr style="background-color: rgb(176, 176, 175);">
+
+  <div class="row bg-dark rounded mb-4">
+      <div class="col text-white bg-danger rounded text-center mb-4">
+          <h1 class="text-shadow">Order Now</h1>
+      </div>
+      <div class="p-4 text-white d-flex align-items-center mb-3">
+          <h3 class="p-2 mb-0 text-shadow">Spaghetti Bolognese</h3>
+          <span class="text-muted ms-2">Press Here</span>
+      </div>
+      
+      <div class="form-group p-2">
+        <button type="button" class="btn54 btn-danger mb-2" onmouseover="showMessage(this)" onmouseout="hideMessage(this)">Place Order</button>
+        <div class="order-message" style="display:none; position: absolute; color: rgb(255, 255, 255); background-color:#e34848; margin: -20px 0 -10px 100px;border-radius: 5px;padding: 4px;">Order</div>
+        <div class="processing-message" style="display:none; position: absolute; color: rgb(255, 255, 255); background-color:#e34848; margin: -20px 0 -10px 100px;border-radius: 5px;padding: 4px;">It ordered</div>
+        <textarea class="form-control" rows="5" id="comment" placeholder="Your comments..."></textarea>
+    </div>
+  </div>
+
+  <hr style="background-color: rgb(176, 176, 175);">
+
+  <div class="row bg-dark rounded mb-4">
+      <div class="col text-white bg-danger rounded text-center mb-4">
+          <h1 class="text-shadow">Order Now</h1>
+      </div>
+      <div class="p-4 text-white d-flex align-items-center mb-3">
+          <h3 class="p-2 mb-0 text-shadow">Margherita Pizza</h3>
+          <span class="text-muted ms-2">Press Here</span>
+      </div>
+      
+      <div class="form-group p-2">
+          <button type="button" class="btn54 btn-danger mb-2" onmouseover="showMessage(this)" onmouseout="hideMessage(this)">Place Order</button>
+          <div class="order-message" style="display:none; position: absolute; color: rgb(255, 255, 255); background-color:#e34848; margin: -20px 0 -10px 100px;border-radius: 5px;padding: 4px;">Order</div>
+          <div class="processing-message" style="display:none; position: absolute; color: rgb(255, 255, 255); background-color:#e34848; margin: -20px 0 -10px 100px;border-radius: 5px;padding: 4px;">It ordered</div>
+          <textarea class="form-control" rows="5" id="comment" placeholder="Your comments..."></textarea>
+      </div>
+  </div>
+</div>
+
+<div id="notification" class="notification" style="display:none; color: white;"></div>
+
+<script>function showMessage(button) {
+  const message = button.nextElementSibling;
+  message.style.display = 'block';
+}
+
+function hideMessage(button) {
+  const message = button.nextElementSibling;
+  message.style.display = 'none';
+}
+
+function placeOrder(button) {
+  const processingMessage = button.nextElementSibling.nextElementSibling; // Get the processing message
+  const notification = document.getElementById("notification"); // Get the notification element
+
+  // Show the processing message and notification at the same time
+  processingMessage.style.display = 'block'; 
+  notification.innerHTML = "Your order has been placed successfully!";
+  notification.style.display = "block"; // Show the notification
+  
+  // Hide the processing message and show the "order placed" message after 2 seconds
+  setTimeout(() => {
+      processingMessage.style.display = 'none';
+      notification.style.display = "none"; // Hide processing message
+
+      // Hide the notification after 3 seconds
+      setTimeout(function() {
+          notification.style.display = "none";
+          notification.innerHTML="none" // Hide notification
+      }, 3000);
+  }, 2000); // Simulate processing time
+}
+
+// Attach the click event to all buttons
+document.querySelectorAll(".btn54, .btn55, .btn56").forEach(button => {
+  button.onclick = function() {
+      hideMessage(this);
+      placeOrder(this);
+  };
+});
+
+</script>
+<hr style="background-color: rgb(176, 176, 175);">
+
+
+<div class=" text-center">
+  <div class="row">
+    <div class="col">
+      <div class="image-container ">
+       
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class=" text-center">
+    <div class="row">
+      <div class="col container-fluid popular-dishes">
+        <h1 class="display-4">Our Popular Dishes</h1>
+      </div>
+      
+    </div>
+  </div>
+
+
+  <!-- ظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظظ -->
+
+  
+
+
+
+
+<div class="container  d-flex justify-content-between flex-wrap p-3">
+  <div class="row">
+    <div class="col col-md-6 col-lg-4 col-xxl-4">
+      <div class="card3 bg-dark p-3 m-5 custom-shadow" style="width: 300px;">
+        <img class="card-img-top" src="image/Elemento 3D Comidas Lanches PNG Transparente (1)-fotor-bg-remover-20241030231828.png" alt="Burger Image">
+        <div class="card-body text-center">
+          <h4 class="card-title">Classic Burger</h4>
+          <p class="card-text">A tasty burger with fresh ingredients and special sauce. <br><strong>Price: $5.99</strong></p>
+          <a href="#" class="btn btn-primary">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col col-md-6 col-lg-4 col-xxl-4">
+      <div class="card3 bg-dark p-3 m-5 custom-shadow" style="width: 300px;">
+        <img class="card-img-top" src="image/Free French Fries Fast Food png Illustrations, Fast Food Flavor, Home Cooking-fotor-bg-remover-20241030231739.png" alt="Fries Image">
+        <div class="card-body text-center">
+          <h4 class="card-title">French Fries</h4>
+          <p class="card-text">Crispy golden fries served with a side of ketchup. <br><strong>Price: $2.99</strong></p>
+          <a href="#" class="btn btn-primary">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col col-md-6 col-lg-4 col-xxl-4">
+      <div class="card3 bg-dark p-3 m-5 custom-shadow" style="width: 300px;">
+        <img class="card-img-top" src="image/Elemento 3D Comidas Lanches PNG Transparente-fotor-bg-remover-20241030231646.png" alt="Sandwich Image">
+        <div class="card-body text-center">
+          <h4 class="card-title">Grilled Sandwich</h4>
+          <p class="card-text">Delicious grilled sandwich with melted cheese and veggies. <br><strong>Price: $4.50</strong></p>
+          <a href="#" class="btn btn-primary">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="container  d-flex justify-content-between flex-wrap p-3">
+  <div class="row">
+    <div class="col col-md-6 col-lg-4 col-xxl-4">
+      <div class="card3 bg-dark p-3 m-5 custom-shadow" style="width: 300px;">
+        <img class="card-img-top" src="image/pizza Italian cheese pepperoni slice food png, traditional Italian cuisine, homemade favorite-fotor-bg-remover-2024103023177.png" alt="Pizza Image">
+        <div class="card-body text-center">
+          <h4 class="card-title">Pepperoni Pizza</h4>
+          <p class="card-text">Classic Italian pizza topped with cheese and pepperoni. <br><strong>Price: $8.99</strong></p>
+          <a href="#" class="btn btn-primary">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col col-md-6 col-lg-4 col-xxl-4">
+      <div class="card3 bg-dark p-3 m-5 custom-shadow" style="width: 300px;">
+        <img class="card-img-top" src="image/Free PSD _ Delicious fried chicken with french fries isolated on transparent background-fotor-bg-remover-20241030231916.png" alt="Fried Chicken Image">
+        <div class="card-body text-center">
+          <h4 class="card-title">Fried Chicken</h4>
+          <p class="card-text">Crispy fried chicken served with a side of fries. <br><strong>Price: $6.99</strong></p>
+          <a href="#" class="btn btn-primary">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col col-md-6 col-lg-4  col-xxl-4">
+      <div class="card3 bg-dark p-3 m-5 custom-shadow" style="width: 300px;">
+        <img class="card-img-top" src="image/Free PSD _ Mayonnaise isolated on transparent background-fotor-bg-remover-20241030231852.png" alt="Sauce Image">
+        <div class="card-body text-center">
+          <h4 class="card-title">Mayonnaise Dip</h4>
+          <p class="card-text">Creamy mayonnaise sauce perfect for dipping. <br><strong>Price: $1.50</strong></p>
+          <a href="#" class="btn btn-primary">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container justify-content-center">
+  <div class="row  justify-content-center">
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card3 bg-dark p-3 m-3 custom-shadow" style="width: 300px;">
+        <img class="card-img-top" src="image/Hamburger Imagens – Download Grátis no Freepik-fotor-bg-remover-20241030231530.png" alt="Shawarma Image" height="265px">
+        <div class="card-body text-center">
+          <h4 class="card-title">Chicken Shawarma</h4>
+          <p class="card-text">Tender chicken shawarma wrapped in soft bread. <br><strong>Price: $7.50</strong></p>
+          <a href="#" class="btn btn-primary">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card3 bg-dark p-3 m-3 custom-shadow" style="width: 300px;">
+        <img class="card-img-top" src="image/Hamburger Imagens – Download Grátis no Freepik-fotor-bg-remover-20241030231530.png" alt="Hamburger Image">
+        <div class="card-body text-center">
+          <h4 class="card-title">Cheeseburger</h4>
+          <p class="card-text">Juicy cheeseburger with fresh toppings and cheese. <br><strong>Price: $5.99</strong></p>
+          <a href="#" class="btn btn-primary">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><br>
+
+
+<div class=" text-center">
+  <div class="row">
+    <div class="col">
+      <div class="image-container2 ">
+       
+      </div>
+    </div>
+    </div>
+  </div>
+<div class="thank-you-message">
+  <h1>Thank You For Your Order!</h1>
+</div>
+
+
+
+<div class="container">
+  <div class="row d-flex justify-content-center flex-wrap gap-3 p-3">
+    <!-- Card 1 -->
+    <div class="col-12 col-md-4 card2" style="width:350px; position: relative; margin: 10px;">
+        <img class="card-img-top" src="image/Chef.jfif" alt="Card image">
+        
+        <!-- Overlay with transparent black screen -->
+        <div class="black-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+             background-color: rgba(98, 78, 22, 0.5); pointer-events: none;"></div>
+        
+        <div class="card-img-overlay">
+            <h4 class="card-title">Pastry Chef</h4>
+            <p class="card-text">Specializes in creating decadent desserts</p>
+        </div>
+
+        <!-- Profile image with padding and overlay on top of the transparent screen -->
+        <div class="card-content-overlay" style="position: absolute; bottom: 10px; left: 10px; z-index: 1; padding: 10px; border-radius: 10px;">
+            <img src="image/Chef.jfif" style="width: 100px; height: 100px; border-radius: 50%;" alt="Card image">
+            <p class="card-text" style="margin-top: 10px; text-align: center; color: #ffffff;">Chef Sarah Smith</p>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class=" col-12 col-md-4 card2" style="width:350px; position: relative; margin: 10px;">
+        <img class="card-img-top" src="image/677,800+ Chef Stock Photos, Pictures & Royalty-Free Images.jfif" 
+             alt="Card image" style="background-color:rgba(0, 0, 0, 0.3);">
+             
+        <!-- Overlay with transparent black screen -->
+        <div class="black-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+             background-color: rgba(98, 78, 22, 0.5); pointer-events: none;"></div>
+             
+        <div class="card-img-overlay">
+            <h4 class="card-title">Grill Master</h4>
+            <p class="card-text">Known for his mastery of the grill</p>
+        </div>
+
+        <!-- Profile image with padding and overlay on top of the transparent screen -->
+        <div class="card-content-overlay" style="position: absolute; bottom: 10px; left: 10px; z-index: 1; padding: 10px;  border-radius: 10px;">
+            <img src="image/677,800+ Chef Stock Photos, Pictures & Royalty-Free Images.jfif" style="width: 100px; height: 100px; border-radius: 50%;" alt="Card image">
+            <p class="card-text" style="margin-top: 10px; text-align: center; color: #ffffff;">Chef Mark Wilson</p>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-12 col-md-4 card2 " style="width:350px; position: relative; margin: 10px;">
+        <img class="card-img-top" src="image/Female Chef.jfif" alt="Card image">
+        
+        <!-- Overlay with transparent black screen -->
+        <div class="black-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+             background-color: rgba(98, 78, 22, 0.5); pointer-events: none;"></div>
+        
+        <div class="card-img-overlay">
+            <h4 class="card-title">Sous Chef</h4>
+            <p class="card-text">Known for her creativity and dedication</p>
+        </div>
+
+        <!-- Profile image with padding and overlay on top of the transparent screen -->
+        <div class="card-content-overlay" style="position: absolute; bottom: 10px; left: 10px; z-index: 1; padding: 10px;  border-radius: 10px;">
+            <img src="image/Female Chef.jfif" style="width: 100px; height: 100px; border-radius: 50%;" alt="Card image">
+            <p class="card-text" style="margin-top: 10px; text-align: center; color: #ffffff;">Chef Lily Evans</p>
+        </div>
+    </div>
+  </div>
+</div>
+<br><br><br>
+<h4>/thanks card --></h4>
+
+<!-- /////////////////////////////////////////////////////////////////////////////// -->
+
+<hr style="background-color: rgb(176, 176, 175);">
+
+
+<h2 class="food-news-title">Food News</h2>
+
+<div class="container">
+  <div class="row">
+    <div class="container-fluid">
+      <div class="card mb-3 bg-dark" style="max-width: 100%;">
+        <div class="row g-0">
+          <div class="image-container3 col-md-4">
+            <img src="image/Gourmet Burrito by Lola Faura.jfif" class="img-fluid rounded-start custom-img" 
+                 alt="Gourmet Burger">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body" style="margin: 0px 10px;">
+              <h5 class="card-title text-danger">Latest Burger & Ration News</h5>
+              <div class="d-flex align-items-center">
+                <i class="fa-solid fa-calendar-days text-dark" style="margin-right: 3px;"></i>
+                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                
+                
+              </div>
+              <div class="progress" style="height:5px; width: 80px;margin:10px 0px ;">
+                <div class="progress-bar bg-danger" style="width: 80px;"></div>
+              </div>
+              
+              <p class="card-text">
+                The burger industry is evolving rapidly, with exciting new trends on the rise. Recently, gourmet burgers made with locally sourced ingredients have become a hot topic. Many restaurants are now offering limited-time specialty burgers to attract customers looking for something new and unique.
+              </p>
+              <p class="card-text">
+                In terms of rationing, it's important to recognize the growing need for sustainable food production. Several burger chains have started implementing strategies to reduce food waste and ensure that their ingredients are responsibly sourced. This includes reducing portions or offering smaller, more balanced options to combat food overconsumption.
+              </p>
+              <p class="card-text">
+                Have you tried the latest burger release at your favorite restaurant? Let us know your thoughts, and be sure to check out the upcoming events for foodies near you!
+              </p>
+              <button type="button" class="btn btn-primary btn-sm">Order a Burger Now</button>
+              <button type="button" class="btn btn-secondary btn-sm">Explore the Menu</button>
+              <button type="button" class="btn btn-secondary btn-sm">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    <div class="container-fluid">
+      <div class="card mb-3 bg-dark" style="max-width: 100%;">
+        <div class="row g-0">
+          <div class="image-container3 col-md-4 order-md-2" >
+            <img src="image/hot-dog.jpg" class="img-fluid rounded-start custom-img2" 
+                 alt="Gourmet Hot Dog">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body" style="margin: 0px 10px;">
+              <h5 class="card-title text-danger">Latest Hot Dog & Street Food News</h5>
+              <div class="d-flex align-items-center">
+                <i class="fa-solid fa-calendar-days text-dark" style="margin-right: 3px;"></i>
+                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+              </div>
+              <div class="progress" style="height:5px; width: 80px;margin:10px 0px;">
+                <div class="progress-bar bg-danger" style="width: 80px;"></div>
+              </div>
+              
+              <p class="card-text">
+                The hot dog scene is thriving like never before. From classic recipes to gourmet versions topped with unique sauces and ingredients, hot dogs are becoming the star of street food menus worldwide.
+              </p>
+              <p class="card-text">
+                Sustainability and quality are also gaining importance in the hot dog industry. Vendors are exploring eco-friendly packaging and sourcing high-quality, locally-produced sausages and buns to appeal to conscious consumers.
+              </p>
+              <p class="card-text">
+                Have you tried the latest gourmet hot dogs in your city? Share your favorite toppings with us, and don't miss the upcoming food truck festivals celebrating hot dogs and more!
+              </p>
+              <button type="button" class="btn btn-primary btn-sm">Order a Hot Dog Now</button>
+              <button type="button" class="btn btn-secondary btn-sm">Explore the Menu</button>
+              <button type="button" class="btn btn-secondary btn-sm">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container-fluid">
+      <div class="card mb-3 bg-dark" style="max-width: 100%;">
+        <div class="row g-0">
+          <div class="image-container3 col-md-4">
+            <img src="image/side-view-pizza-with-slices-bell-pepper-pizza-slices-board-cookware.jpg" class="img-fluid rounded-start custom-img" 
+                 alt="Gourmet Pizza">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body" style="margin: 0px 10px;">
+              <h5 class="card-title text-danger">Latest Pizza & Dining News</h5>
+              <div class="d-flex align-items-center">
+                <i class="fa-solid fa-calendar-days text-dark" style="margin-right: 3px;"></i>
+                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+              </div>
+              <div class="progress" style="height:5px; width: 80px;margin:10px 0px;">
+                <div class="progress-bar bg-danger" style="width: 80px;"></div>
+              </div>
+              
+              <p class="card-text">
+                The pizza world is buzzing with innovation! From wood-fired ovens to gourmet toppings, pizza lovers have more choices than ever. New crust styles and fusion flavors are capturing the hearts of foodies globally.
+              </p>
+              <p class="card-text">
+                Sustainability is also making waves in the pizza industry. Many pizzerias are adopting eco-friendly packaging and sourcing ingredients from local farms to reduce their carbon footprint. Smaller portion options and plant-based toppings are becoming increasingly popular.
+              </p>
+              <p class="card-text">
+                Have you explored the latest pizza trends in your area? Share your experiences and stay tuned for upcoming pizza festivals and events near you!
+              </p>
+              <button type="button" class="btn btn-primary btn-sm">Order a Pizza Now</button>
+              <button type="button" class="btn btn-secondary btn-sm">Explore the Menu</button>
+              <button type="button" class="btn btn-secondary btn-sm">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div class="container-fluid">
+      <div class="card mb-3 bg-dark" style="max-width: 100%;">
+        <div class="row g-0">
+          <div class="image-container3 col-md-4 order-md-2">
+            <img src="image/Sydney must eat — Top 9 must eat food in Sydney you definitely have to try - Living + Nomads – Travel tips, Guides, News & Information!.jfif" class="img-fluid rounded-start custom-img2" 
+                 alt="Gourmet Burger">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body" style="margin: 0px 10px;">
+              <h5 class="card-title text-danger">Latest Burger & Dining News</h5>
+              <div class="d-flex align-items-center">
+                <i class="fa-solid fa-calendar-days text-dark" style="margin-right: 3px;"></i>
+                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+              </div>
+              <div class="progress" style="height:5px; width: 80px;margin:10px 0px; ">
+                <div class="progress-bar bg-danger" style="width: 80px;"></div>
+              </div>
+              
+              
+              <p class="card-text">
+                The burger industry is thriving with innovation! From gourmet recipes to plant-based options, burgers are taking the culinary world by storm. The demand for high-quality and creative toppings has never been higher.
+              </p>
+              <p class="card-text">
+                Sustainability is also shaping the burger industry. Many restaurants are adopting eco-friendly practices by sourcing ingredients locally and using biodegradable packaging. Smaller portion sizes and health-focused burgers are gaining popularity as well.
+              </p>
+              <p class="card-text">
+                Have you explored the latest burger trends in your area? Share your experiences and stay tuned for upcoming food festivals celebrating burgers and more!
+              </p>
+              <button type="button" class="btn btn-primary btn-sm">Order a Burger Now</button>
+              <button type="button" class="btn btn-secondary btn-sm">Explore the Menu</button>
+              <button type="button" class="btn btn-secondary btn-sm">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+
+    
+  </div>
+</div>
+
+
+
+  
+<style>
+
+
+  
+ .custom-img {
+    clip-path: polygon(0 0, 97% 0, 79% 100%, 0 100%);
+    
+
+  }
+
+  /* إزالة الزوايا المشطوفة في الشاشات الصغيرة */
+  @media (max-width: 767px) {
+    .custom-img {
+      clip-path: none;
+      width: 100%;
+      height: 40vh;
+    }
+
+.card-body {
+  max-height: 25vh; /* تحديد الحد الأقصى للارتفاع (مثلاً ربع طول الصفحة) */
+  overflow-y: auto; /* إظهار شريط التمرير عند الحاجة */
+}
+
+    
+  }
+
+
+ .custom-img {
+    clip-path: polygon(0 0, 97% 0, 79% 100%, 0 100%);
+
+  }
+
+  .custom-img2 {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 21% 100%);
+
+  }
+
+  /* إزالة الزوايا المشطوفة في الشاشات الصغيرة */
+  @media (max-width: 767px) {
+    .custom-img {
+      clip-path: none;
+      width: 100%;
+      height: 40vh;
+    }
+
+.card-body {
+  max-height: 25vh; /* تحديد الحد الأقصى للارتفاع (مثلاً ربع طول الصفحة) */
+  overflow-y: auto; /* إظهار شريط التمرير عند الحاجة */
+}
+
+    
+  }
+
+
+  
+
+
+  /* إزالة الزوايا المشطوفة في الشاشات الصغيرة */
+  @media (max-width: 767px) {
+    .custom-img2 {
+      clip-path: none;
+      width: 100%;
+      height: 40vh;
+    }
+
+.card-body {
+  max-height: 25vh; /* تحديد الحد الأقصى للارتفاع (مثلاً ربع طول الصفحة) */
+  overflow-y: auto; /* إظهار شريط التمرير عند الحاجة */
+}
+
+  }
+
+</style>
+
+
+<!-- /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+<h2 class="food-news-title">Contact Us</h2>
+
+<div class="container text-center mt-3">
+  <div class="row row-cols-1 row-cols-md-4 g-4 justify-content-center">
+    <div class="col-7 col-sm-4 col-xxl-3">
+      <div class="social-card bg-dark text-white d-flex flex-column align-items-center justify-content-center shadow-lg">
+        <a href="https://www.instagram.com" class="text-white text-decoration-none text-center">
+          <p class="mb-0">Like the page</p>
+          <img src="image/instagram.png" width="60" height="60" class="rounded mb-3 shadow-icon" alt="Instagram logo">
+          <p class="mb-0">Go To Instagram</p>
+        </a>
+      </div>
+    </div>
+    <div class="col-7 col-sm-4 col-xxl-3">
+        <div class="social-card bg-dark text-white d-flex flex-column align-items-center justify-content-center shadow-lg">
+          <a href="https://www.facebook.com" class="text-white text-decoration-none text-center">
+            <p class="mb-0">Follow</p><br>
+            <img src="image/vecteezy_facebook-png-icon_16716481.png" width="60" height="60" class="rounded mb-3 shadow-icon" alt="Facebook logo">
+            <p class="mb-0">Go To Facebook</p>
+          </a>
+        </div>
+      </div>
+
+    <div class="col-7 col-sm-4 col-xxl-3">
+      <div class="social-card bg-dark text-white d-flex flex-column align-items-center justify-content-center shadow-lg">
+        <a href="https://www.linkedin.com" class="text-white text-decoration-none text-center">
+          <p class="mb-0">Follow</p>
+          <img src="image/vecteezy_linkedin-png-icon_16716470.png" width="60" height="60" class="rounded mb-3 shadow-icon" alt="LinkedIn logo">
+          <p class="mb-0">Go To LinkedIn</p>
+        </a>
+      </div>
+    </div>
+    <div class="col-7 col-sm-4 col-xxl-3">
+      <div class="social-card bg-dark text-white d-flex flex-column align-items-center justify-content-center shadow-lg">
+        <a href="https://www.whatsapp.com" class="text-white text-decoration-none text-center">
+          <p class="mb-0">Call Us</p>
+          <img src="image/vecteezy_whatsapp-logo-png-icon_16716480.png" width="60" height="60" class="rounded mb-3 shadow-icon" alt="WhatsApp logo">
+          <p class="mb-0">Go To WhatsApp</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+  <br><footer class="custom-footer">
+    <div class="container-fluid px-0">
+      <div class="row text-center text-white mx-0">
+        <!-- Section 1: Restaurant Information -->
+        <div class="col-12 col-md-4 mb-4 d-flex flex-column align-items-center" style="border-top: 1px solid wheat; padding: 20px;">
+          <!-- Line above the image -->
+          <hr style="border: 1px solid wheat; width: 80%; margin-bottom: 10px;">
+          
+          <!-- Icon Container -->
+          <div class="d-flex align-items-center mb-4">
+            <div class="icon-container me-3 m-3">
+                <img src="image/7654431-fotor-bg-remover-20241024214157.png" class="rounded-circle img-fluid" alt="Restaurant Logo">
+            </div>
+            <h5 class="mb-0">Gourmet Restaurant</h5>
+          </div>
+          
+          <hr style="border: 1px solid wheat; width: 80%; margin-top: 10px;">
+          <p class="mb-1">Tel: +1 (123) 456-7890</p>
+          <p class="mb-1">Address: 1234 Foodie St, New York, USA</p>
+          <p class="mb-1">Fax: +1 (123) 456-7891</p>
+        </div>
+      
+        <!-- Section 2: Menu Highlights -->
+        <div class="col-12 col-md-4 mb-4 d-flex flex-column align-items-center" style="border-top: 1px solid wheat; padding: 20px;">
+          <!-- Line above the image -->
+          <hr style="border: 1px solid wheat; width: 80%; margin-bottom: 10px;">
+          
+          <!-- Icon Container -->
+          <div class="d-flex align-items-center mb-4">
+            <div class="icon-container me-3 m-3">
+                <img src="image/7654431-fotor-bg-remover-20241024214157.png" class="rounded-circle img-fluid" alt="Menu Logo">
+            </div>
+            <h5 class=" mb-0">Menu Highlights</h5>
+          </div>
+          
+          <hr style="border: 1px solid wheat; width: 80%; margin-top: 10px;">
+          <p class="mb-1">Pizza: Freshly baked, made with love</p>
+
+<style>
+  p.mb-1:hover {
+    color: #ffbcbc;
+  }
+</style>
+
+          <p class="mb-1">Pasta: Authentic Italian dishes</p>
+          <p class="mb-1">Desserts: Sweet treats to end your meal</p>
+        </div>
+      
+        <!-- Section 3: Vision -->
+        <div class="col-12 col-md-4 mb-4 d-flex flex-column align-items-center" style="border-top: 1px solid wheat; padding: 20px;">
+          <!-- Line above the image -->
+          <hr style="border: 1px solid wheat; width: 80%; margin-bottom: 10px;">
+          
+          <!-- Icon Container -->
+          <div class="d-flex align-items-center mb-4">
+            <div class="icon-container me-3 m-3">
+                <img src="image/7654431-fotor-bg-remover-20241024214157.png" class="rounded-circle img-fluid" alt="Vision Logo">
+            </div>
+            <h5 class="mb-0">Our Vision</h5>
+          </div>
+          
+          <hr style="border: 1px solid wheat; width: 80%; margin-top: 10px;">
+          <p class="mb-1">Bringing people together through food</p>
+          <p class="mb-1">Serving only the finest ingredients</p>
+          <p class="mb-1">Delivering an exceptional dining experience</p>
+        </div>
+      </div>
+  
+      <!-- Footer Bottom Text -->
+      <div class="footer-bottom">
+        <hr>
+      </div>
+      <div class="text-center text-white mt-4">
+        <p class="footer-copyright" style="font-size: 14px;">COPYRIGHT © 2024 GOURMET RESTAURANT. ALL RIGHTS RESERVED</p>
+      </div>
+      <hr>
+      <br><br>
+    </div>
+  </footer>
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>
